@@ -1,0 +1,25 @@
+---
+import { getEntry } from "astro:content";
+import { visible } from "../../lib/content";
+const { detailed = false } = Astro.props;
+const consult = (await getEntry("about", "about"))!.data.consult.filter(
+  (item) => visible(item.topic) && visible(item.where),
+);
+---
+
+<section class="resident-consult">
+  <h3>
+    <a href="/about/#soudan">困ったときの相談先 →</a>
+  </h3>
+  <p>大学の窓口へは、寮友会を通さず直接相談できます。</p>
+  {detailed && (
+    <dl>
+      {consult.map((item) => (
+        <div>
+          <dt>{item.topic}</dt>
+          <dd>{item.where}</dd>
+        </div>
+      ))}
+    </dl>
+  )}
+</section>

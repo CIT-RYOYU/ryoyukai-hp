@@ -1,0 +1,540 @@
+---
+interface Props {
+  committees: { name: string; purpose: string }[];
+  floors: {
+    men: { start: number; end: number };
+    women: { start: number; end: number };
+  };
+}
+const { committees, floors } = Astro.props;
+const dorms = [
+  { name: "桑蓬寮", kind: "男子寮", range: floors.men },
+  { name: "椿寮", kind: "女子寮", range: floors.women },
+];
+---
+
+<figure
+  class="org-chart"
+  aria-label="寮友会の組織図"
+  aria-describedby="org-description"
+>
+  <p id="org-description" class="org-sr">
+    寮友会は全寮生で構成され、寮生総会が最高議決機関です。その決議を受ける寮友会執行役員会は、三役（寮長・副寮長・書記）、6つの委員会、各階1人のフロアマスターで構成します。
+    三役の下に委員会とフロアマスターが置かれます。桑蓬寮は{floors.men.start}〜
+    {floors.men.end}階、椿寮は{floors.women.start}〜{floors.women.end}階です。
+    桑蓬寮のエリアマスターと椿寮の副フロアマスターはフロアマスターを補佐し、執行役員会の役員ではありません。
+    学生委員会（大学の教職員）は寮友会に自治を任せ、寮友会は学生委員会から許可を得て活動を報告します。
+  </p>
+  <div class="org-visual" aria-hidden="true">
+    <div class="org-university" data-org-step>
+      <h3>学生委員会</h3>
+      <p>大学</p>
+    </div>
+    <div class="org-relations" data-org-step>
+      <p>
+        <span class="org-arrow"></span>自治を任せる
+      </p>
+      <p>
+        <span class="org-arrow org-arrow-up"></span>許可・報告
+      </p>
+    </div>
+    <div class="org-members" data-org-step>
+      <div class="org-members-label">
+        <h3>寮友会</h3>
+        <span>全寮生</span>
+      </div>
+      <div class="org-assembly" data-org-step>
+        <h3>寮生総会</h3>
+        <p>最高議決機関</p>
+      </div>
+      <div class="org-mandate">
+        <span>決議</span>
+      </div>
+      <div class="org-council" data-org-step>
+        <h3 class="org-council-title">寮友会執行役員会</h3>
+        <div class="org-officers" data-org-step>
+          <h4>三役</h4>
+          <p>寮長・副寮長・書記</p>
+        </div>
+        <div class="org-branches">
+          <div class="org-committees" data-org-step>
+            <h4>委員会</h4>
+            <ul>
+              {committees
+                .filter((c) => c.name !== "フロアマスター")
+                .map((c) => (
+                  <li>{c.name}</li>
+                ))}
+            </ul>
+          </div>
+          <div class="org-floor" data-org-step>
+            <h4>フロアマスター</h4>
+            <p>各階に1人</p>
+            <div class="org-buildings">
+              {dorms.map((dorm) => (
+                <div class="org-dorm">
+                  <ol aria-label={`${dorm.name}の各階に1人`}>
+                    {Array.from(
+                      { length: dorm.range.end - dorm.range.start + 1 },
+                      (_, i) => dorm.range.end - i,
+                    ).map((floor) => (
+                      <li>
+                        <span class="org-floor-number">
+                          {floor}
+                          <small>階</small>
+                        </span>
+                        <span class="org-person"></span>
+                      </li>
+                    ))}
+                  </ol>
+                  <div class="org-ground"></div>
+                  <p class="org-dorm-name">
+                    {dorm.name}
+                    <small>{dorm.kind}</small>
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="org-support-row">
+        <div class="org-support" data-org-step>
+          <div class="org-support-node">
+            <h4>
+              エリアマスター<span>（桑蓬寮）</span>
+            </h4>
+            <h4>
+              副フロアマスター<span>（椿寮）</span>
+            </h4>
+          </div>
+          <p>フロアマスターを補佐（役員ではありません）</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</figure>
+
+<style>
+  .org-chart {
+    margin: 40px 0 24px;
+    color: var(--ink);
+    font-family: var(--sans);
+  }
+  .org-chart *,
+  .org-chart *::before,
+  .org-chart *::after {
+    box-sizing: border-box;
+  }
+  .org-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .org-visual {
+    --line: var(--main);
+  }
+  .org-chart h3,
+  .org-chart h4 {
+    margin: 0;
+    color: var(--main);
+    font: 600 18px/1.5 var(--serif);
+  }
+  .org-chart p {
+    margin: 0;
+    font: 400 12px/1.7 var(--sans);
+    color: var(--ink-sub);
+  }
+  .org-university {
+    width: min(100%, 224px);
+    margin: auto;
+    padding: 10px 16px;
+    border: 1px solid var(--line);
+    text-align: center;
+  }
+  .org-relations {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    padding: 10px 0;
+  }
+  .org-relations p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--main);
+  }
+  .org-arrow {
+    position: relative;
+    display: block;
+    height: 44px;
+    border-left: 1px solid var(--line);
+  }
+  .org-arrow::after {
+    content: "";
+    position: absolute;
+    left: -4px;
+    bottom: 1px;
+    width: 7px;
+    height: 7px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    transform: rotate(45deg);
+  }
+  .org-arrow-up {
+    transform: rotate(180deg);
+  }
+  .org-members {
+    border: 1px solid var(--line);
+    padding: 16px 20px 22px;
+  }
+  .org-members-label {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .org-members-label h3 {
+    font-size: 17px;
+  }
+  .org-members-label span {
+    font-size: 12px;
+    color: var(--ink-sub);
+  }
+  .org-assembly {
+    width: min(100%, 260px);
+    margin: auto;
+    padding: 12px 16px;
+    background: var(--main);
+    text-align: center;
+  }
+  .org-assembly h3 {
+    font-size: 22px;
+    color: var(--paper);
+  }
+  .org-assembly p {
+    color: var(--paper);
+    margin-top: 2px;
+  }
+  .org-mandate {
+    height: 48px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .org-mandate::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 50%;
+    border-left: 1px solid var(--line);
+  }
+  .org-mandate span {
+    position: relative;
+    margin-left: 44px;
+    color: var(--main);
+    font-size: 12px;
+  }
+  .org-council {
+    padding: 20px;
+    border: 1px solid var(--main);
+    background: rgba(247, 244, 236, 0.55);
+  }
+  .org-chart .org-council-title {
+    font-size: 22px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .org-officers {
+    border: 1px solid var(--line);
+    background: var(--paper);
+    padding: 10px 12px;
+    width: min(100%, 280px);
+    margin: auto;
+    text-align: center;
+  }
+  .org-officers h4 {
+    font-size: 17px;
+  }
+  .org-officers p {
+    font: 400 18px/1.7 var(--serif);
+    color: var(--main);
+    white-space: nowrap;
+  }
+  .org-branches {
+    position: relative;
+    padding-top: 32px;
+  }
+  .org-branches::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    height: 32px;
+    border-left: 1px solid var(--line);
+  }
+  .org-committees,
+  .org-floor {
+    position: relative;
+    min-width: 0;
+    text-align: center;
+  }
+  .org-committees ul {
+    list-style: none;
+    padding: 0;
+    margin: 14px 0 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .org-committees li {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    min-height: 48px;
+    padding: 8px 4px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    font: 500 17px/1.5 var(--serif);
+    color: var(--main);
+    overflow-wrap: anywhere;
+  }
+  .org-floor {
+    margin-top: 32px;
+    padding-top: 32px;
+  }
+  .org-floor::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    height: 24px;
+    border-left: 1px solid var(--line);
+  }
+  .org-floor > p {
+    margin-top: 2px;
+  }
+  .org-buildings {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 16px;
+  }
+  .org-dorm {
+    width: 100px;
+    max-width: calc((100% - 24px) / 2);
+  }
+  .org-dorm ol {
+    list-style: none;
+    padding: 0;
+    margin: 0 6px;
+    border: 1px solid var(--line);
+    border-top-width: 3px;
+    background: var(--paper);
+  }
+  .org-dorm li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 24px;
+    padding: 0 12px;
+  }
+  .org-dorm li + li {
+    border-top: 1px solid var(--line);
+  }
+  .org-floor-number {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 3px;
+    font: 500 14px/1 var(--english);
+    color: var(--main);
+  }
+  .org-floor-number small {
+    font: 400 10px/1 var(--sans);
+  }
+  .org-person {
+    flex: 0 0 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--main);
+  }
+  .org-ground {
+    border-top: 1px solid var(--line);
+    margin-top: -1px;
+  }
+  .org-chart .org-dorm-name {
+    margin-top: 7px;
+    color: var(--main);
+    font: 500 17px/1.5 var(--serif);
+  }
+  .org-dorm-name small {
+    display: block;
+    color: var(--ink-sub);
+    font: 400 12px/1.6 var(--sans);
+  }
+  .org-support-row {
+    padding-inline: 20px;
+  }
+  .org-support {
+    position: relative;
+    width: min(100%, 360px);
+    margin-inline: auto;
+    padding-top: 28px;
+    text-align: center;
+  }
+  .org-support::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    height: 28px;
+    border-left: 1px dashed var(--line);
+  }
+  .org-support-node {
+    border: 1px dashed var(--line);
+    padding: 12px 8px;
+  }
+  .org-support h4 {
+    font-size: 17px;
+  }
+  .org-support h4 + h4 {
+    margin-top: 6px;
+  }
+  .org-support h4 span {
+    display: inline-block;
+    font: 400 12px/1.6 var(--sans);
+  }
+  .org-support > p {
+    margin-top: 8px;
+  }
+  .org-floor::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    height: 20px;
+    border-left: 1px dashed var(--line);
+  }
+  @media (min-width: 1024px) {
+    .org-branches,
+    .org-support-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      column-gap: 24px;
+    }
+    .org-branches {
+      padding-top: 40px;
+    }
+    .org-branches::before {
+      height: 20px;
+    }
+    .org-committees::before,
+    .org-floor::before {
+      content: "";
+      position: absolute;
+      top: -20px;
+      height: 20px;
+      border-top: 1px solid var(--line);
+    }
+    .org-committees::before {
+      left: 50%;
+      right: -12px;
+      border-left: 1px solid var(--line);
+    }
+    .org-floor::before {
+      left: -12px;
+      right: 50%;
+      border-left: 0;
+      border-right: 1px solid var(--line);
+    }
+    .org-floor {
+      margin-top: 0;
+      padding-top: 0;
+    }
+    .org-committees ul {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .org-support-row {
+      padding-inline: 21px;
+    }
+    .org-support {
+      grid-column: 2;
+      width: min(100%, 320px);
+      justify-self: center;
+    }
+  }
+  @media (max-width: 767px) {
+    .org-members {
+      padding: 12px 10px 18px;
+    }
+    .org-council {
+      padding: 18px 10px;
+    }
+    .org-chart .org-council-title {
+      font-size: 20px;
+    }
+    .org-support-row {
+      padding-inline: 10px;
+    }
+    .org-support-node {
+      padding-inline: 4px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .org-chart.is-animated [data-org-step] {
+      transition:
+        opacity 0.65s ease,
+        transform 0.65s ease;
+    }
+    .org-chart.is-animated [data-org-step].org-waiting {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+</style>
+
+<script>
+  function initOrgChart() {
+    const chart = document.querySelector<HTMLElement>(".org-chart");
+    if (!chart || chart.dataset.initialized) return;
+    chart.dataset.initialized = "true";
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    if (motion.matches || !("IntersectionObserver" in window)) return;
+    const steps = chart.querySelectorAll<HTMLElement>("[data-org-step]");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+          if (isIntersecting) {
+            target.classList.remove("org-waiting");
+            observer.unobserve(target);
+          }
+        });
+      },
+      { threshold: 0.05 },
+    );
+    chart.classList.add("is-animated");
+    steps.forEach((step) => {
+      if (step.getBoundingClientRect().top > innerHeight)
+        step.classList.add("org-waiting");
+      observer.observe(step);
+    });
+    motion.addEventListener("change", () => {
+      if (motion.matches) {
+        steps.forEach((step) => step.classList.remove("org-waiting"));
+        observer.disconnect();
+      }
+    });
+    document.addEventListener(
+      "astro:before-swap",
+      () => observer.disconnect(),
+      { once: true },
+    );
+  }
+  initOrgChart();
+  document.addEventListener("astro:page-load", initOrgChart);
+</script>

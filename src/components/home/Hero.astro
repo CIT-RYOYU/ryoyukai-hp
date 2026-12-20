@@ -1,0 +1,94 @@
+---
+import Arcs from "../Arcs.astro";
+import { preview, visible } from "../../lib/content";
+const { site } = Astro.props;
+const catchLines = site.catchphrase.split(/\r?\n/);
+const longestLine = Math.max(
+  1,
+  ...catchLines.map((line: string) => Array.from(line).length),
+);
+const slides = site.hero_slides.filter(
+  (slide: { photo: string; alt: string; position?: string }) =>
+    slide.photo.trim() &&
+    slide.alt.trim() &&
+    !/【要(?:記入|確認)】/.test(slide.photo + slide.alt),
+);
+---
+
+<section
+  transition:name="page-opening"
+  class="dynamic-hero"
+  aria-label="寮友会"
+  aria-roledescription="カルーセル"
+>
+  <div class="hero-images">
+    {slides.map(
+      (
+        slide: { photo: string; alt: string; position?: string },
+        index: number,
+      ) => (
+        <img
+          class:list={["hero-slide", { "is-active": index === 0 }]}
+          src={
+            index === 0
+              ? `/photos/_resized/1600/${slide.photo}.webp`
+              : undefined
+          }
+          srcset={
+            index === 0
+              ? `/photos/_resized/800/${slide.photo}.webp 800w, /photos/_resized/1200/${slide.photo}.webp 1200w, /photos/_resized/1600/${slide.photo}.webp 1600w`
+              : undefined
+          }
+          data-src={`/photos/_resized/1600/${slide.photo}.webp`}
+          data-srcset={`/photos/_resized/800/${slide.photo}.webp 800w, /photos/_resized/1200/${slide.photo}.webp 1200w, /photos/_resized/1600/${slide.photo}.webp 1600w`}
+          style={{ objectPosition: slide.position || "center" }}
+          sizes="100vw"
+          alt={slide.alt}
+          aria-hidden={index !== 0 ? "true" : undefined}
+          width="1600"
+          height="1067"
+          fetchpriority={index === 0 ? "high" : "low"}
+          decoding="async"
+        />
+      ),
+    )}
+  </div>
+  <div class="hero-shade"></div>
+  <Arcs />
+  <div class="hero-topline">
+    <span>桑蓬寮・椿寮</span>
+    <span>{site.fiscal_year}年度</span>
+  </div>
+  {visible(site.catchphrase) && (
+    <p class="dynamic-catch" style={`--catch-characters: ${longestLine}`}>
+      {catchLines.map((line: string) => (
+        <span>{line}</span>
+      ))}
+    </p>
+  )}
+  <div class="hero-bottom">
+    <a class="dynamic-scroll" href="#intro">
+      SCROLL <span aria-hidden="true">↓</span>
+    </a>
+    <div class="hero-controls" hidden>
+      <div class="slide-indicators" aria-label="表示する写真">
+        {slides.map((slide: { alt: string }, index: number) => (
+          <button
+            type="button"
+            data-slide={index}
+            aria-label={`写真${index + 1}：${slide.alt}`}
+            aria-pressed={index === 0}
+          >
+            <span></span>
+          </button>
+        ))}
+      </div>
+      <button type="button" class="hero-pause" aria-pressed="false">
+        一時停止
+      </button>
+    </div>
+  </div>
+  {preview && (
+    <p class="hero-preview">確認用プレビュー：未記入の項目を表示しています。</p>
+  )}
+</section>

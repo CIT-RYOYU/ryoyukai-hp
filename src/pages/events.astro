@@ -1,0 +1,130 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Photo from "../components/Photo.astro";
+import { getEntry } from "astro:content";
+import { visible } from "../lib/content";
+import { eventParticipation } from "../lib/events";
+const data = (await getEntry("events", "events"))!.data;
+const site = (await getEntry("site", "site"))!.data;
+const events = data.events.filter((e) => visible(e.name));
+const other = data.other_events.filter((e) => visible(e.name));
+const hasCouncilParticipation = [...events, ...other].some(
+  (e) => e.target === "寮友会として参加",
+);
+// Preserve the authored order, grouping only consecutive events in the same month.
+const monthGroups: { month: number; id: string; events: typeof events }[] = [];
+const monthOccurrences = new Map<number, number>();
+for (const event of events) {
+  let group = monthGroups.at(-1);
+  if (!group || group.month !== event.month) {
+    const occurrence = (monthOccurrences.get(event.month) ?? 0) + 1;
+    monthOccurrences.set(event.month, occurrence);
+    group = {
+      month: event.month,
+      id: `month-${event.month}${occurrence > 1 ? `-${occurrence}` : ""}`,
+      events: [],
+    };
+    monthGroups.push(group);
+  }
+  group.events.push(event);
+}
+const jumpGroups = monthGroups.filter(
+  (group) => group.id === `month-${group.month}`,
+);
+const links = data.links.filter((l) => l.show_link && visible(l));
+---
+
+<Layout title="行事">
+  <nav class="month-nav" aria-label="月から探す">
+    {jumpGroups.map(({ month, id }) => (
+      <a href={`#${id}`} data-month={month}>
+        {month}月
+      </a>
+    ))}
+  </nav>
+  <p>
+    <a href="/faq/#question-3">参加必須の行事について → よくある質問</a>
+  </p>
+  <div class="timeline">
+    {monthGroups.map(({ month, id, events: groupEvents }) => (
+      <section id={id} data-month={month}>
+        <h2 class="month-heading">{`${month}月`}</h2>
+        {groupEvents.map((e) => (
+          <article
+            class:list={["event", { "event-compact": e.target !== "全寮生" }]}
+          >
+            <div class="event-copy">
+              <h3>{e.name}</h3>
+              <span class="meta">{eventParticipation(e)}</span>
+              {e.summary && visible(e.summary) && <p>{e.summary}</p>}
+            </div>
+            {e.target === "全寮生" &&
+            e.photo &&
+            e.photo_alt.trim() &&
+            !/【要(?:記入|確認)】/.test(e.photo + e.photo_alt) ? (
+              <Photo
+                path={e.photo}
+                alt={e.photo_alt}
+                label={`${e.name}の写真`}
+                sizes="(max-width: 767px) calc(100vw - 48px), 80vw"
+              />
+            ) : null}
+          </article>
+        ))}
+      </section>
+    ))}
+  </div>
+  {other.length > 0 && (
+    <section>
+      <h2>その他の行事</h2>
+      {other.map((e) => (
+        <article
+          class:list={["event", { "event-compact": e.target !== "全寮生" }]}
+        >
+          <div class="event-copy">
+            <h3>{e.name}</h3>
+            <span class="meta">{eventParticipation(e)}</span>
+            {e.summary && visible(e.summary) && <p>{e.summary}</p>}
+          </div>
+          {e.target === "全寮生" &&
+          e.photo &&
+          e.photo_alt.trim() &&
+          !/【要(?:記入|確認)】/.test(e.photo + e.photo_alt) ? (
+            <Photo
+              path={e.photo}
+              alt={e.photo_alt}
+              label={`${e.name}の写真`}
+              sizes="(max-width: 767px) calc(100vw - 48px), 80vw"
+            />
+          ) : null}
+        </article>
+      ))}
+    </section>
+  )}
+  {hasCouncilParticipation && (
+    <p class="note">
+      寮友会として参加する行事にも、千葉工大生として個人で参加できます。
+    </p>
+  )}
+  <section>
+    <h2>行事の様子</h2>
+    <p>行事の様子は、寮友会の公式Instagramで発信しています。</p>
+    {site.instagram_url &&
+      visible(site.instagram_url) &&
+      (/【要(?:記入|確認)】/.test(site.instagram_url) ? (
+        <p>【要記入】InstagramのURL</p>
+      ) : (
+        <a href={site.instagram_url}>Instagramを見る</a>
+      ))}
+  </section>
+  {links.length > 0 && (
+    <section>
+      <h2>特設ページ</h2>
+      <div class="link-rows">
+        {links.map((l) => (
+          <a href={l.url}>{l.label}</a>
+        ))}
+      </div>
+    </section>
+  )}
+</Layout>

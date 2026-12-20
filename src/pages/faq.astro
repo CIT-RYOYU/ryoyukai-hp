@@ -1,0 +1,55 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+import { visible, markdown } from "../lib/content";
+const faq = (await getCollection("faq"))
+  .filter((e) => visible(e.body) && visible(e.data.q))
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<Layout title="よくある質問">
+  <p>
+    <a href="/about/#soudan">困ったときの相談先はこちら</a>
+  </p>
+  {faq.length > 0 && (
+    <section aria-label="質問と回答">
+      <div class="tabs" role="group" aria-label="質問の対象を絞り込み">
+        {["すべて", "入寮を考えている方", "寮生"].map((t, i) => (
+          <button data-tag={t} aria-pressed={i === 0 ? "true" : "false"}>
+            {t}
+          </button>
+        ))}
+      </div>
+      <div id="questions">
+        {faq.map((e) => (
+          <details
+            id={`question-${e.data.order}`}
+            open={Astro.url.hash === `#question-${e.data.order}`}
+            data-tags={e.data.tags.join(",")}
+          >
+            <summary>
+              <span class="question-mark" aria-hidden="true">
+                Q
+              </span>
+              {e.data.q}
+            </summary>
+            <div class="answer">
+              <div set:html={markdown(e.body ?? "")} />
+              {[2, 6, 8, 9].includes(e.data.order) &&
+                e.data.basis &&
+                visible(e.data.basis) && (
+                  <p>
+                    根拠：<a href={e.data.basis}>大学の寮ページ</a>
+                  </p>
+                )}
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+  )}
+  <p class="note">
+    詳しい日時・書類・Fluidは寮内のLINEや掲示で確認してください。出欠はアプリで管理しています。
+  </p>
+  <!-- 書類様式の公開枠は大学確認後に追加。現在は非表示。 -->
+</Layout>

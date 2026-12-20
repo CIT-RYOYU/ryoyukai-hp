@@ -1,0 +1,51 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getEntry } from "astro:content";
+import { visible } from "../lib/content";
+const site = (await getEntry("site", "site"))!.data;
+---
+
+<Layout title="このサイトについて・お問い合わせ">
+  <p>
+    入寮・費用・寮の手続き、保護者の方からのご相談は、大学（学生寮の窓口）へお問い合わせください。
+    <a href={site.dorm_page_url}>大学の寮ページへ →</a>
+  </p>
+  <div class="prose">
+    <section>
+      <h2>このサイトの運営</h2>
+      <p>
+        寮友会執行役員会（学生の自治組織）が運営しています。大学の公式サイトではありません。
+      </p>
+      <p>
+        費用・設備・入寮手続きなどは、
+        <a href={site.dorm_page_url}>大学公式情報</a>が優先されます。
+      </p>
+    </section>
+    <section>
+      <h2>情報と外部リンクについて</h2>
+      <p>
+        掲載情報は最終確認日時点のものです。正確な情報の掲載に努めますが、内容の正確性・完全性を保証するものではありません。外部リンク先の内容については、各サイトで確認してください。
+      </p>
+    </section>
+    <section>
+      <h2>お問い合わせ</h2>
+      <p>
+        寮友会へのお問い合わせは、公式InstagramまたはXのダイレクトメッセージで受け付けています。
+      </p>
+      <div class="link-rows">
+        {site.instagram_url &&
+          visible(site.instagram_url) &&
+          !/【要(?:記入|確認)】/.test(site.instagram_url) && (
+            <a href={site.instagram_url}>Instagram：寮友会公式アカウント</a>
+          )}
+        <a href={site.x_url}>X：寮友会公式アカウント</a>
+      </div>
+      {visible(site.reply_guidance) && <p>{site.reply_guidance}</p>}
+      <p>緊急時や寮の手続きは、大学の窓口へ相談してください。</p>
+      <a href="/about/#soudan">相談先を見る</a>
+      <p>
+        なりすましにご注意ください。公式アカウントは、このページに掲載したリンクから確認してください。
+      </p>
+    </section>
+  </div>
+</Layout>

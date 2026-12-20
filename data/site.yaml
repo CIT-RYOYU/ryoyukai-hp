@@ -1,0 +1,53 @@
+fiscal_year: 2026
+last_reviewed: "2026-12-01"
+x_url: https://x.com/citryoyu
+instagram_url: https://www.instagram.com/citryoyu/
+dorm_page_url: https://chibatech.ac.jp/about/support/support/dormitory.html
+hero_slides:
+  - photo: 2026/undokai/top.jpg
+    position: "80% 30%"
+    alt: 運動会の玉入れ。かごに向かって白と青の玉が空に舞っている
+  - photo: 2026/undokai/02.jpg
+    alt: 運動会で帽子や手を空に掲げる寮生の後ろ姿
+  - photo: 2026/ryosai/01.jpg
+    alt: キャンパスの入口に立つ、風船で飾った寮祭のゲート
+  - photo: 2025/dodgeball/01.jpg
+    alt: ドッジボール大会で手を挙げて喜ぶ新入寮生の後ろ姿
+  - photo: 2021/building/01.jpg
+    alt: 青空の下の学生寮の建物と、手前の人工芝のグラウンド
+catchphrase: |-
+  寮生がつくる、
+  寮の暮らし。
+reply_guidance: 1週間以内を目安に返信します。
+about_photo: 2025/rule-setsumeikai/01.jpg
+about_photo_alt: 新入寮生へのルール説明会の会場を後方から見たところ
+
+building_photo: 2023/building/01.jpg
+building_photo_alt: 夕日に照らされた学生寮の建物と、手前のグラウンドでボールを追う寮生
+
+# 各ページ冒頭の説明。既存の説明文を使っています。
+page_descriptions:
+  residents: 食堂メニュー、学バス、今後の行事や困ったときの相談先をご案内します。
+  about: 寮友会は、千葉工業大学の桑蓬寮・椿寮の寮生による自治組織です。
+  events: 寮の1年を、3月の入寮からたどります。詳しい日時・場所は、寮内のLINEや掲示で確認してください。
+  faq: 入寮を考えている方と寮生から、よく聞かれる質問をまとめています。
+  contact: 寮友会執行役員会（学生の自治組織）が運営しています。大学の公式サイトではありません。
+
+# 本番サイトのURL（大学の許可が出て正式公開するときに記入）
+site_url: ""
+page_photos:
+  about:
+    photo: 2026/undokai/03.jpg
+    alt: 運動会で肩を組む寮生の後ろ姿
+  events:
+    photo: 2026/ryosai/02.jpg
+    alt: 寮祭のステージでエレキギターを弾く手元
+  faq:
+    photo: 2023/koryu/01.jpg
+    alt: 卓上で積み木のゲームを楽しむ手元
+  contact:
+    photo: 2021/view/01.jpg
+    alt: 寮から見た、淡い夕空と校地の眺め
+  residents:
+    photo: 2021/meal/01.jpg
+    alt: 焼き魚と煮物、ご飯、汁物が載った食堂の食事のトレー

@@ -1,0 +1,82 @@
+---
+import { eventParticipation } from "../../lib/events";
+import Photo from "../Photo.astro";
+import Eyebrow from "../Eyebrow.astro";
+const { yearItems, useYearPhotos, site } = Astro.props;
+---
+
+<section class:list={["home-year", { "has-year-photos": useYearPhotos }]}>
+  <div class="year-sticky">
+    <div class="section-heading">
+      <div>
+        <Eyebrow text="SEASONS" />
+        <h2>寮の1年</h2>
+      </div>
+      <div class="scroll-controls">
+        <button
+          data-scroll="-1"
+          aria-label="前の行事へ"
+          aria-controls="year-track"
+        >
+          ←
+        </button>
+        <button
+          data-scroll="1"
+          aria-label="次の行事へ"
+          aria-controls="year-track"
+        >
+          →
+        </button>
+      </div>
+    </div>
+    <div
+      id="year-track"
+      class:list={["year-scroll", { "text-only": !useYearPhotos }]}
+      role="region"
+      aria-label="3月からたどる寮の行事写真。左右にスクロールできます"
+      tabindex="0"
+    >
+      {yearItems.map((event) => (
+        <figure>
+          {useYearPhotos && (
+            <Photo
+              path={event.photo}
+              alt={event.photo_alt}
+              label="行事の写真"
+              sizes="(max-width: 767px) calc((100vw - 48px) * 0.88), calc((100vw - clamp(48px, 11vw, 192px)) * 0.62)"
+            />
+          )}
+          <figcaption>
+            <span>{event.month}月</span>
+            {event.name}
+            <span class="meta">{eventParticipation(event)}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+    <div class="year-progress">
+      <span class="year-month">{yearItems[0]?.month}月</span>
+      <div>
+        <i></i>
+      </div>
+    </div>
+    {site.instagram_url && !/【要(?:記入|確認)】/.test(site.instagram_url) && (
+      <a class="text-link" href={site.instagram_url}>
+        行事の様子はInstagramで →
+      </a>
+    )}
+  </div>
+</section>
+
+<style>
+  .year-scroll figcaption {
+    flex-wrap: wrap;
+  }
+  :global(.home-page) .year-scroll figcaption .meta {
+    flex-basis: 100%;
+    font-size: 14px;
+    color: #ffffffb8;
+    white-space: normal;
+    margin-bottom: 0;
+  }
+</style>

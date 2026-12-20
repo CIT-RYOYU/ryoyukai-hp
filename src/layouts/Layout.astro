@@ -1,0 +1,247 @@
+---
+import { ClientRouter } from "astro:transitions";
+import { getEntry } from "astro:content";
+import { visible } from "../lib/content";
+import "../styles/global.css";
+import "../styles/pages.css";
+import PageHero from "../components/PageHero.astro";
+import Arcs from "../components/Arcs.astro";
+const site = (await getEntry("site", "site"))!.data;
+const { title, home = false, noindex = false } = Astro.props;
+const english = {
+  "/residents": "FOR RESIDENTS",
+  "/404.html": "PAGE NOT FOUND",
+  "/404": "PAGE NOT FOUND",
+  "/admin/media": "MEDIA UPDATE",
+  "/about": "ABOUT US",
+  "/events": "DORMITORY SEASONS",
+  "/faq": "QUESTIONS & ANSWERS",
+  "/contact": "INFORMATION & CONTACT",
+};
+const key = Astro.url.pathname.replaceAll("/", "") as
+  "about" | "events" | "faq" | "contact" | "residents";
+const description = site.page_descriptions?.[key];
+const metaDescription =
+  description &&
+  visible(description) &&
+  !/【要(?:記入|確認)】/.test(description)
+    ? description
+    : "千葉工業大学 桑蓬寮・椿寮の寮生による自治組織、寮友会執行役員会の活動と相談先をご案内します。";
+const siteUrl =
+  site.site_url && !/【要(?:記入|確認)】/.test(site.site_url)
+    ? site.site_url
+    : undefined;
+const canonical = siteUrl
+  ? new URL(Astro.url.pathname, siteUrl).href
+  : undefined;
+const pageTitle = `${title} | 千葉工業大学 寮友会執行役員会`;
+const nav = [
+  ["/", "トップ"],
+  ["/residents/", "寮生の方へ"],
+  ["/about/", "寮友会について"],
+  ["/events/", "行事"],
+  ["/faq/", "よくある質問"],
+  ["/contact/", "お問い合わせ"],
+];
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <ClientRouter />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="description" content={metaDescription} />
+    <title>{pageTitle}</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={metaDescription} />
+    <meta
+      property="og:image"
+      content={new URL("/ogp.png", siteUrl || Astro.url).href}
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#1f4a3a" />
+    {canonical && (
+      <>
+        <link rel="canonical" href={canonical} />
+        <meta property="og:url" content={canonical} />
+      </>
+    )}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;600;700&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href={`https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap&text=${encodeURIComponent("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 &/.,—–-→↓")}`}
+    />
+    {siteUrl && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              name: "千葉工業大学 寮友会執行役員会",
+              url: siteUrl,
+              logo: new URL("/logo-mark.svg", siteUrl).href,
+              sameAs: [site.instagram_url, site.x_url].filter((url) =>
+                /^https?:/.test(url),
+              ),
+            },
+            {
+              "@type": "WebSite",
+              name: "千葉工業大学 寮友会執行役員会",
+              url: siteUrl,
+            },
+          ],
+        }).replaceAll("<", "\\u003c")}
+      />
+    )}
+    <noscript>
+      <style>
+        @media (max-width: 1199px) {
+          .header {
+            position: relative !important;
+            height: auto !important;
+            flex-wrap: wrap;
+          }
+          .header nav {
+            display: flex !important;
+            width: 100%;
+            flex-wrap: wrap;
+            gap: 0 20px;
+          }
+          .header nav a {
+            font-size: 14px;
+          }
+          #menu-toggle {
+            display: none !important;
+          }
+        }
+      </style>
+    </noscript>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  </head>
+  <body
+    class:list={{
+      "home-page": home,
+      "residents-page": key === "residents",
+      "aligned-page": key === "contact",
+    }}
+  >
+    <a class="skip" href="#main">
+      本文へ移動
+    </a>
+    <header class="header" transition:persist="header">
+      <a class="identity" href="/" aria-label="寮友会執行役員会 トップ">
+        <img src="/logo-mark.svg" alt="" width="42" height="42" />
+        <span>
+          <small>千葉工業大学 桑蓬寮・椿寮</small>
+          <strong>寮友会執行役員会</strong>
+        </span>
+      </a>
+      <button id="menu-toggle" aria-controls="navigation" aria-expanded="false">
+        メニュー
+      </button>
+      <nav id="navigation" aria-label="メインメニュー">
+        {nav.map(([url, label]) => (
+          <a
+            href={url}
+            aria-current={
+              Astro.url.pathname.replace(/\/$/, "") === url.replace(/\/$/, "")
+                ? "page"
+                : undefined
+            }
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+    </header>
+    <main id="main" class:list={["main", { home }]}>
+      {!home && (
+        <PageHero
+          title={title}
+          photo={site.page_photos?.[key]}
+          english={
+            english[
+              Astro.url.pathname.replace(/\/$/, "") as keyof typeof english
+            ] || "INFORMATION"
+          }
+        >
+          {site.page_descriptions &&
+            Object.entries(site.page_descriptions)
+              .filter(
+                ([key, value]) =>
+                  key !== "residents" &&
+                  `/${key}` === Astro.url.pathname.replace(/\/$/, "") &&
+                  value &&
+                  visible(value),
+              )
+              .map(([, value]) => <p class="page-description">{value}</p>)}
+        </PageHero>
+      )}
+      <div class:list={["page-content", { "home-content": home }]}>
+        <slot />
+      </div>
+    </main>
+    <footer>
+      <Arcs />
+      <div class="footer-inner">
+        <img
+          class="footer-logo"
+          src="/logo-mark.svg"
+          style="filter: brightness(0) invert(1)"
+          alt="寮友会"
+          width="120"
+          height="120"
+        />
+        <div>
+          <p>
+            寮友会執行役員会が運営しています。
+            <br />
+            大学公式サイトではありません。
+          </p>
+          <p>
+            最終確認日：
+            <time datetime={site.last_reviewed}>
+              {site.last_reviewed.replaceAll("-", ".")}
+            </time>
+          </p>
+          <nav class="footer-nav" aria-label="フッターメニュー">
+            {nav.slice(1).map(([url, label]) => (
+              <a href={url}>{label}</a>
+            ))}
+          </nav>
+          <div class="footer-links">
+            <a href={site.dorm_page_url}>大学の寮ページ</a>
+            <a href="/about/#soudan">相談先</a>
+            <a href={site.x_url}>公式X</a>
+            {site.instagram_url &&
+              visible(site.instagram_url) &&
+              (/【要(?:記入|確認)】/.test(site.instagram_url) ? (
+                <span>Instagram：{site.instagram_url}</span>
+              ) : (
+                <a href={site.instagram_url}>公式Instagram</a>
+              ))}
+            <a href="/contact/">このサイトについて・お問い合わせ</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script>
+      import { initPage } from "../lib/interactions";
+      document.addEventListener("astro:page-load", initPage);
+    </script>
+  </body>
+</html>

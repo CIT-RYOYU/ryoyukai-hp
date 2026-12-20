@@ -1,0 +1,40 @@
+---
+import { getCollection, render } from "astro:content";
+import { age, visible } from "../../lib/content";
+const news = (await getCollection("news"))
+  .filter(
+    (item) =>
+      !item.data.draft &&
+      age(item.data.date) >= 0 &&
+      age(item.data.date) <= 60 &&
+      visible(item.data.title) &&
+      visible(item.body ?? ""),
+  )
+  .sort((a, b) => b.data.date.localeCompare(a.data.date));
+const items = await Promise.all(
+  news.map(async (item) => ({ item, Content: (await render(item)).Content })),
+);
+---
+
+{items.length > 0 && (
+  <section id="news">
+    <h3>お知らせ</h3>
+    <ul class="line-list">
+      {items.map(({ item, Content }) => (
+        <li data-date={item.data.date}>
+          <details class="news-item">
+            <summary>
+              <time datetime={item.data.date}>
+                {item.data.date.replaceAll("-", ".")}
+              </time>
+              <strong>{item.data.title}</strong>
+            </summary>
+            <div class="news-body">
+              <Content />
+            </div>
+          </details>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

@@ -1,0 +1,86 @@
+{
+  "public/photos/2021/building/01.jpg": {
+    "version": 1,
+    "sha256": "447c41ba271c3aa805b33d6ae76ff028e198907679efe93b63d84ad9814a2ecd"
+  },
+  "public/photos/2021/meal/01.jpg": {
+    "version": 1,
+    "sha256": "b3eac1b1097a9e30dc1f59de5e9a9529d91074e71f11e4141b77f690224bb64e"
+  },
+  "public/photos/2021/meal/02.jpg": {
+    "version": 1,
+    "sha256": "dff06aecac5c43780f903c006b0f9eeab2b21954745e8433c9d3886c756bc8eb"
+  },
+  "public/photos/2021/view/01.jpg": {
+    "version": 1,
+    "sha256": "cdec8e54596472cf2da441ffbd7b35a9a66db19e86d990de3562cfe2da5e5335"
+  },
+  "public/photos/2021/view/02.jpg": {
+    "version": 1,
+    "sha256": "066b789a27fb31a7bd2e89cc14504921f21db0141529eaf74614dd3583b14824"
+  },
+  "public/photos/2023/building/01.jpg": {
+    "version": 1,
+    "sha256": "63c4375ece4007ea01e91a8cfe18aec8ad2ddf05da2f067eba1a3ef8ddebf70f"
+  },
+  "public/photos/2023/koryu/01.jpg": {
+    "version": 1,
+    "sha256": "898b5a3dd9933a1e3fbf1f01c9e9114f31111b464f6bbae8983c4ea8b416933e"
+  },
+  "public/photos/2023/naritasan/01.jpg": {
+    "version": 1,
+    "sha256": "0b83b36060d3855cf228a40e04c0dfe0d78193e6ec37fcf9cca1e3ed956f43d3"
+  },
+  "public/photos/2024/kyugitaikai/01.jpg": {
+    "version": 1,
+    "sha256": "08ebe08b9886a8c6f86eb5a823d503004796269306a8279d3e5ea99d0f9c6832"
+  },
+  "public/photos/2025/dodgeball/01.jpg": {
+    "version": 1,
+    "sha256": "a960dacd27e09a0b4d80dbea4620282da03a463c33b5e544988215c8cfbcad8e"
+  },
+  "public/photos/2025/rule-setsumeikai/01.jpg": {
+    "version": 1,
+    "sha256": "87840d26d8eb734c4e839e6f8fca38252ac1c5129af679bd90b1223a30ea86fa"
+  },
+  "public/photos/2025/sotsuryoshiki/01.jpg": {
+    "version": 1,
+    "sha256": "6eaef1eadabd1ac058b5e70b51373754bbd8fd74742a5c2629909bf82eb69042"
+  },
+  "public/photos/2025/tsudanumasai/01.jpg": {
+    "version": 1,
+    "sha256": "e68e141ad1cfef6e4393bd741bc799f6946ca9ee9f1c7d86f59277efebce2be6"
+  },
+  "public/photos/2025/undokai/01.jpg": {
+    "version": 1,
+    "sha256": "65fa1403d7d69adec855326ffabd936ddaff503789256f590efe7db20cf7e5a6"
+  },
+  "public/photos/2026/bunkanosaiten/01.jpg": {
+    "version": 1,
+    "sha256": "785b9af07a52b830ccbafb1fda429af6adceb38befdf3bf2f4e3efbec2d12f2b"
+  },
+  "public/photos/2026/kenjinkai/01.jpg": {
+    "version": 1,
+    "sha256": "ace9b985ddabba97efe5e4546be28803445dbb327955a2e06cdbf74b150b081e"
+  },
+  "public/photos/2026/ryosai/01.jpg": {
+    "version": 1,
+    "sha256": "2d2f5569f836183d481bf7a97be9ccbabbc0718d98136236a7b7d741f2b9682a"
+  },
+  "public/photos/2026/ryosai/02.jpg": {
+    "version": 1,
+    "sha256": "aa2358d74b909c332f3c414fabf3d01e12be9a7334aef23d4f872a22aa243b81"
+  },
+  "public/photos/2026/undokai/02.jpg": {
+    "version": 1,
+    "sha256": "a8d5355028855bfd138e2d17e2f83e0b2f19ce24ca0805f981dd10758f875158"
+  },
+  "public/photos/2026/undokai/03.jpg": {
+    "version": 1,
+    "sha256": "2a219b91e46586d87322a7521fc34b881ce8c44d4e05bf4b737dd013e9315972"
+  },
+  "public/photos/2026/undokai/top.jpg": {
+    "version": 1,
+    "sha256": "5779f1e55ad1732aca760d780a7fd7d1cf394a628ca3d685a6fd2026b91f58ad"
+  }
+}

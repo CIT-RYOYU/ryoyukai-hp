@@ -1,0 +1,123 @@
+---
+import ResidentHub from "../components/home/ResidentHub.astro";
+import Year from "../components/home/Year.astro";
+import Hero from "../components/home/Hero.astro";
+import "../styles/home.css";
+import Layout from "../layouts/Layout.astro";
+import Photo from "../components/Photo.astro";
+import Arcs from "../components/Arcs.astro";
+import Eyebrow from "../components/Eyebrow.astro";
+import { getEntry } from "astro:content";
+import { visible, preview, markdown } from "../lib/content";
+
+const site = (await getEntry("site", "site"))!.data;
+const about = (await getEntry("about", "about"))!;
+const eventData = (await getEntry("events", "events"))!.data;
+const events = eventData.events.filter(
+  (event) => event.show_on_top && visible(event.name),
+);
+const firstParagraph = (heading: string) => {
+  const section = (about.body ?? "")
+    .split(/(?=^## )/m)
+    .find((item) => item.split("\n")[0].trim() === `## ${heading}`);
+  return (
+    section
+      ?.split("\n")
+      .slice(1)
+      .join("\n")
+      .trim()
+      .split(/\n\s*\n/)[0] ?? ""
+  );
+};
+const aboutParagraph = firstParagraph("寮友会とは");
+const activityParagraph = firstParagraph("執行役員会の活動");
+const hasPhoto = (path: string, alt: string) =>
+  Boolean(
+    path.trim() && alt.trim() && !/【要(?:記入|確認)】/.test(`${path}${alt}`),
+  );
+const yearPhotos = events.filter((event) =>
+  hasPhoto(event.photo, event.photo_alt),
+);
+const yearItems = yearPhotos.length >= 3 ? yearPhotos : events;
+const useYearPhotos = yearPhotos.length >= 3;
+---
+
+<Layout title="トップ" home>
+  <h1 class="visually-hidden">寮友会執行役員会</h1>
+  <Hero site={site} />
+  <div id="intro" class="home-intro">
+    <p class="opening-operator">
+      千葉工業大学の学生寮で暮らす寮生の自治組織、寮友会執行役員会が運営しています。
+    </p>
+  </div>
+  <section
+    class:list={[
+      "home-about",
+      {
+        "with-photo":
+          preview || hasPhoto(site.about_photo, site.about_photo_alt),
+      },
+    ]}
+  >
+    <div>
+      <Eyebrow text="ABOUT US" />
+      <h2>寮友会について</h2>
+      {aboutParagraph && visible(aboutParagraph) && (
+        <div set:html={markdown(aboutParagraph)} />
+      )}
+      {activityParagraph.trim() &&
+        !/【要(?:記入|確認)】/.test(activityParagraph) && (
+          <div class="about-activity" set:html={markdown(activityParagraph)} />
+        )}
+      <a class="text-link" href="/about/">
+        寮友会について詳しく →
+      </a>
+    </div>
+    {(preview || hasPhoto(site.about_photo, site.about_photo_alt)) && (
+      <Photo
+        path={site.about_photo}
+        alt={site.about_photo_alt}
+        label="寮友会についての写真"
+        sizes="(max-width: 767px) calc(100vw - 48px), calc((100vw - clamp(48px, 11vw, 192px) - 7vw) / 2.1)"
+      />
+    )}
+  </section>
+  <ResidentHub />
+  <div class="dynamic-marquee" aria-hidden="true">
+    <div data-marquee="1">
+      桑蓬寮・椿寮 ∘ 桑蓬寮・椿寮 ∘ 桑蓬寮・椿寮 ∘ 桑蓬寮・椿寮 ∘
+    </div>
+    <div data-marquee="-1">
+      桑蓬寮・椿寮 ∘ 桑蓬寮・椿寮 ∘ 桑蓬寮・椿寮 ∘ 桑蓬寮・椿寮 ∘
+    </div>
+  </div>
+  {hasPhoto(site.building_photo, site.building_photo_alt) && (
+    <figure class="building-photo-band">
+      <Photo
+        path={site.building_photo}
+        alt={site.building_photo_alt}
+        sizes="100vw"
+      />
+      <figcaption>
+        <span>桑蓬寮・椿寮</span>
+        <span>新習志野キャンパス内</span>
+      </figcaption>
+    </figure>
+  )}
+  <Year yearItems={yearItems} useYearPhotos={useYearPhotos} site={site} />
+  <nav class="entrances" aria-label="目的から探す">
+    <Arcs />
+    {[
+      ["/faq/", "よくある質問", "入寮前によく聞かれる質問と答え"],
+      ["/about/#soudan", "寮生の方へ（相談先）", "大学の窓口と、寮内の相談先"],
+    ].map(([url, name, description]) => (
+      <a href={url}>
+        <span>
+          <strong>{name}</strong>
+          <span class="entrance-description">{description}</span>
+        </span>
+        <span aria-hidden="true">→</span>
+      </a>
+    ))}
+  </nav>
+</Layout>

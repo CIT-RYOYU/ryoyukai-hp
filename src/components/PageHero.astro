@@ -1,0 +1,42 @@
+---
+import Arcs from "./Arcs.astro";
+import Eyebrow from "./Eyebrow.astro";
+import Photo from "./Photo.astro";
+const { title, english, photo } = Astro.props;
+const titleParts =
+  title === "このサイトについて・お問い合わせ"
+    ? ["このサイト", "について・", "お問い合わせ"]
+    : title
+        .split("・")
+        .map(
+          (part: string, index: number) =>
+            `${part}${index < title.split("・").length - 1 ? "・" : ""}`,
+        );
+const hasPhoto =
+  photo?.photo?.trim() &&
+  photo?.alt?.trim() &&
+  !/【要(?:記入|確認)】/.test(photo.photo + photo.alt);
+---
+
+<div
+  class:list={["page-title", { "page-title-photo": hasPhoto }]}
+  transition:name="page-opening"
+>
+  {hasPhoto && <Photo path={photo.photo} alt={photo.alt} sizes="100vw" top />}
+  <Arcs />
+  <div class="page-title-inner">
+    <Eyebrow text={english} />
+    <h1 class:list={{ "long-title": title.length > 12 }} aria-label={title}>
+      {titleParts.map((part: string, line: number) => (
+        <span
+          class="title-unit title-character"
+          aria-hidden="true"
+          style={`--character:${line * 5}`}
+        >
+          {part}
+        </span>
+      ))}
+    </h1>
+    <slot />
+  </div>
+</div>

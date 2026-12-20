@@ -1,0 +1,59 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import "../../styles/media.css";
+---
+
+<Layout title="画像の更新" noindex>
+  <div class="media-admin">
+    <p>広報委員会用。写真に個人が写っていないことを確認してください。</p>
+    <form id="media-upload">
+      <label>
+        更新するもの
+        <select name="kind">
+          <option value="menu">食堂メニュー</option>
+          <option value="bus">学バス時刻表</option>
+        </select>
+      </label>
+      <label>
+        メモ（任意・120文字以内）
+        <input name="note" maxlength="120" placeholder="例：12月6日〜12日" />
+      </label>
+      <label>
+        <span class="file-picker">写真を撮る・選ぶ</span>
+        <input
+          class="file-input"
+          name="image"
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          required
+          aria-describedby="photo-help"
+        />
+      </label>
+      <p id="photo-help" class="meta">
+        カメラで撮影した写真も選べます。JPEG・PNG・WebP対応。送信前に長辺2000px以内に縮小し、位置情報を削除します。
+      </p>
+      <img id="upload-preview" alt="送信する写真のプレビュー" hidden />
+      <label>
+        共有パスワード
+        <input
+          name="password"
+          type="password"
+          required
+          autocomplete="current-password"
+        />
+      </label>
+      <button type="submit">この写真で更新する</button>
+      <button id="undo-upload" type="button">
+        直前の投稿を取り消す
+      </button>
+    </form>
+    <p id="upload-status" role="status" aria-live="polite"></p>
+    <a id="upload-result" hidden>
+      公開ページで確認する →
+    </a>
+  </div>
+  <script>
+    import { initUpload } from "../../lib/media/upload";
+    document.addEventListener("astro:page-load", initUpload);
+  </script>
+</Layout>

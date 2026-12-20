@@ -1,0 +1,161 @@
+.media-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+}
+.media-jumps a {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+}
+.media-section {
+  border-top: 1px solid var(--rule);
+  padding-top: 32px;
+  scroll-margin-top: 110px;
+}
+.media-section img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 1000px;
+  object-fit: contain;
+  background: white;
+}
+.media-section [data-image-link] {
+  display: block;
+}
+.media-section [data-image-link] span {
+  display: block;
+  padding-block: 12px;
+}
+.media-section [data-stale] {
+  border-left: 3px solid var(--main);
+  padding-left: 16px;
+}
+.media-admin {
+  max-width: 640px;
+  margin-inline: auto;
+}
+.media-admin form {
+  display: grid;
+  gap: 18px;
+}
+.media-admin label {
+  display: grid;
+  gap: 6px;
+  font-weight: 700;
+}
+.media-admin input,
+.media-admin select,
+.media-admin button {
+  width: 100%;
+  min-height: 48px;
+  font: inherit;
+  padding: 10px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+.media-admin input[type="file"] {
+  font-size: 16px;
+}
+.media-admin button {
+  background: var(--main);
+  color: white;
+  cursor: pointer;
+}
+.media-admin button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.media-admin #photo-help {
+  margin: 0;
+}
+#upload-preview {
+  max-width: 100%;
+  max-height: 280px;
+  object-fit: contain;
+  justify-self: center;
+}
+body:has(.media-admin) .page-title {
+  min-height: 0;
+  padding-block: 32px;
+}
+body:has(.media-admin) .page-title h1 {
+  font-size: 32px;
+}
+body:has(.media-admin) .page-content {
+  padding-top: 24px;
+}
+[hidden] {
+  display: none !important;
+}
+
+.install-guide {
+  margin-block: 32px;
+}
+.install-guide summary {
+  cursor: pointer;
+  padding-block: 16px;
+}
+.media-viewing {
+  overflow: hidden;
+}
+#media-viewer {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 76px 16px 20px;
+  border: 0;
+  background: var(--paper);
+  overflow: auto;
+}
+#media-viewer::backdrop {
+  background: var(--ink);
+}
+#media-viewer form {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 1;
+}
+#media-viewer button {
+  min-height: 48px;
+  padding: 8px 24px;
+  background: var(--main);
+  color: var(--paper);
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+#media-viewer img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.media-admin .file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.file-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  border: 1px solid var(--main);
+  color: var(--main);
+  cursor: pointer;
+}
+.media-admin label:has(.file-input:focus-visible) .file-picker {
+  outline: 3px solid var(--main);
+  outline-offset: 4px;
+}

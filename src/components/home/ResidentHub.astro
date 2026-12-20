@@ -1,0 +1,23 @@
+---
+import Eyebrow from "../Eyebrow.astro";
+import Upcoming from "../residents/Upcoming.astro";
+import Consult from "../residents/Consult.astro";
+import News from "../residents/News.astro";
+---
+
+<section class="home-residents" id="residents">
+  <div>
+    <Eyebrow text="FOR RESIDENTS" />
+    <h2>寮生のみなさんへ</h2>
+    <a href="/residents/">寮生活の案内を開く →</a>
+  </div>
+  <div class="resident-resources">
+    <nav class="link-rows" aria-label="毎日の寮生活">
+      <a href="/residents/#menu">今週の食堂メニュー</a>
+      <a href="/residents/#bus">学バス時刻表</a>
+    </nav>
+    <Upcoming />
+    <Consult />
+    <News />
+  </div>
+</section>

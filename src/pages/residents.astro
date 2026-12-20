@@ -1,0 +1,66 @@
+---
+import Upcoming from "../components/residents/Upcoming.astro";
+import Consult from "../components/residents/Consult.astro";
+import News from "../components/residents/News.astro";
+import Layout from "../layouts/Layout.astro";
+import { getEntry } from "astro:content";
+import "../styles/media.css";
+const site = (await getEntry("site", "site"))!.data;
+---
+
+<Layout title="寮生のみなさんへ">
+  <p>毎日の食堂メニューと学バス、行事や相談先をまとめています。</p>
+  <nav class="media-jumps">
+    <a href="#menu">今週の食堂メニュー</a>
+    <a href="#bus">学バス時刻表</a>
+  </nav>
+  {[
+    ["menu", "今週の食堂メニュー"],
+    ["bus", "学バス時刻表"],
+  ].map(([kind, title]) => (
+    <section id={kind} class="media-section" data-media={kind}>
+      <h2>{title}</h2>
+      <p data-status role="status">
+        読み込み中…
+      </p>
+      <p data-note hidden></p>
+      <p data-updated class="meta" hidden></p>
+      <p data-stale hidden>
+        最新のメニューは公式Instagramで確認してください。
+      </p>
+      <a data-image-link hidden href="#media-viewer" aria-haspopup="dialog">
+        <img data-image alt={title} />
+        <span>画像をタップして全画面表示</span>
+      </a>
+      <p>
+        <a href={site.instagram_url}>過去の投稿はInstagramで →</a>
+      </p>
+    </section>
+  ))}
+  <div class="resident-resources">
+    <Upcoming />
+    <Consult detailed />
+    <News />
+  </div>
+  <details class="install-guide">
+    <summary>ホーム画面に追加すると、すぐ開けます</summary>
+    <p>
+      iPhone：共有 → ホーム画面に追加
+      <br />
+      Android：メニュー → ホーム画面に追加
+    </p>
+  </details>
+  <dialog id="media-viewer" aria-label="掲示画像の全画面表示">
+    <form method="dialog">
+      <button autofocus>閉じる</button>
+    </form>
+    <img alt="" />
+  </dialog>
+  <noscript>
+    <p>画像の表示にはJavaScriptが必要です。公式Instagramをご確認ください。</p>
+  </noscript>
+  <script>
+    import { loadMedia } from "../lib/media/public";
+    document.addEventListener("astro:page-load", loadMedia);
+  </script>
+</Layout>

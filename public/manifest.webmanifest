@@ -1,0 +1,27 @@
+{
+  "name": "寮生のみなさんへ | 寮友会執行役員会",
+  "short_name": "寮友会",
+  "lang": "ja",
+  "theme_color": "#1f4a3a",
+  "background_color": "#f7f4ec",
+  "start_url": "/",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "食堂メニュー", "url": "/residents/#menu" },
+    { "name": "学バス時刻表", "url": "/residents/#bus" }
+  ]
+}

@@ -1,0 +1,35 @@
+---
+import { getEntry } from "astro:content";
+import { monthNow, visible } from "../../lib/content";
+import { eventParticipation } from "../../lib/events";
+const events = (await getEntry("events", "events"))!.data.events.filter(
+  (event) => event.show_on_top && visible(event.name),
+);
+const months = Array.from(
+  { length: 12 },
+  (_, i) => ((monthNow() - 1 + i) % 12) + 1,
+).filter((month) => events.some((event) => event.month === month));
+---
+
+<section id="upcoming" class="resident-upcoming">
+  <h3>今後の行事</h3>
+  {months.map((month, index) => (
+    <div class="upcoming-month" data-month={month} hidden={index > 2}>
+      <h4 class="month-heading">{month}月</h4>
+      <div>
+        {events
+          .filter((event) => event.month === month)
+          .map((event) => (
+            <p>
+              {event.name}
+              <br />
+              <span class="meta">{eventParticipation(event)}</span>
+            </p>
+          ))}
+      </div>
+    </div>
+  ))}
+  <p>
+    <a href="/events/">年間行事を見る →</a>
+  </p>
+</section>

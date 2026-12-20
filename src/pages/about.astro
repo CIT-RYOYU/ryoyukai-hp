@@ -1,0 +1,73 @@
+---
+import OrgChart from "../components/about/OrgChart.astro";
+import Layout from "../layouts/Layout.astro";
+import { getEntry } from "astro:content";
+import { sections, visible } from "../lib/content";
+const entry = (await getEntry("about", "about"))!;
+const committees = entry.data.committees.filter(visible);
+const consult = entry.data.consult
+  .filter(visible)
+  .sort((a, b) => Number(b.is_university) - Number(a.is_university));
+// 未記入の節を隠す前に分割し、「役員になるには」の位置がずれないようにする
+const body = (entry.body ?? "")
+  .split(/(?=^## )/m)
+  .filter((section) => section.trim())
+  .map((section) => sections(section).join(""));
+---
+
+<Layout title="寮友会について">
+  <nav class="page-toc" aria-label="このページの目次">
+    <a href="#about">寮友会とは</a>
+    <a href="#organization">寮を支える組織</a>
+    <a href="#soudan">困ったときの相談先</a>
+    <a href="#officers">役員になるには</a>
+  </nav>
+  <div id="about" class="prose">
+    {body.slice(0, 3).map((html) => (
+      <Fragment set:html={html} />
+    ))}
+  </div>
+  <section id="organization">
+    <h2>寮を支える組織</h2>
+    <p>
+      三役は寮友会の顔・責任者として、大学や教職員とのやりとりを担います。会計は財務委員長が務めます。
+    </p>
+    <OrgChart committees={committees} floors={entry.data.floors} />
+    <p class="note">必要に応じて特別委員会を置きます。</p>
+  </section>
+  {committees.length > 0 && (
+    <section>
+      <h2>委員会とフロアマスターの仕事</h2>
+      <div class="work-list">
+        {committees.map((c) => (
+          <div>
+            <h3>{c.name}</h3>
+            <p>{c.purpose}</p>
+            <p>{c.work}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+  {consult.length > 0 && (
+    <section id="soudan">
+      <h2>困ったときの相談先</h2>
+      <p>
+        <strong>大学の窓口へは、寮友会を通さず直接相談してよいです。</strong>
+      </p>
+      <dl class="consult-list">
+        {consult.map((c) => (
+          <div class:list={{ university: c.is_university }}>
+            <dt>{c.topic}</dt>
+            <dd>{c.where}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )}
+  <div id="officers" class="prose">
+    {body.slice(3).map((html) => (
+      <Fragment set:html={html} />
+    ))}
+  </div>
+</Layout>
